@@ -24,6 +24,18 @@ local function Darken(color, amount)
     return color:Lerp(Color3.new(0, 0, 0), amount)
 end
 
+local function getAmbientLevel()
+    local opacity = ThemeManager.Theme.AmbientOpacity
+    if typeof(opacity) ~= "number" then
+        opacity = 0.25
+    end
+    return math.clamp(opacity, 0, 1)
+end
+
+local function getAmbientTransparency()
+    return 1 - getAmbientLevel()
+end
+
 function Window.new(options)
     options = options or {}
     local title = options.Title or "Premium Hub"
@@ -34,6 +46,7 @@ function Window.new(options)
     end
     
     SaveManager:Init(options.Folder or title)
+    local isOpen = true
     
     local gui = Instance.new("ScreenGui")
     gui.Name = title
@@ -46,7 +59,7 @@ function Window.new(options)
     ambient.Name = "Ambient"
     ambient.Size = UDim2.fromScale(1, 1)
     ambient.BackgroundColor3 = ThemeManager.Theme.Background
-    ambient.BackgroundTransparency = 0.35
+    ambient.BackgroundTransparency = getAmbientTransparency()
     ambient.BorderSizePixel = 0
     ambient.Active = false
     ambient.ZIndex = 0
@@ -79,11 +92,22 @@ function Window.new(options)
     BindTheme(glowOrb, "ImageColor3", "Accent")
     
     local function updateAmbient()
+        local level = getAmbientLevel()
+        local shouldShow = isOpen and level > 0
+        ambient.Visible = shouldShow
+        if not shouldShow then
+            return
+        end
         ambientGradient.Color = ColorSequence.new({
             ColorSequenceKeypoint.new(0, Darken(ThemeManager.Theme.Background, 0.25)),
             ColorSequenceKeypoint.new(1, Lighten(ThemeManager.Theme.Background, 0.15))
         })
         vignette.ImageColor3 = Darken(ThemeManager.Theme.Background, 0.4)
+        ambient.BackgroundTransparency = 1 - level
+        if glowOrb then
+            glowOrb.Visible = level > 0
+            glowOrb.ImageTransparency = math.clamp(1 - (level * 0.85), 0, 1)
+        end
     end
     updateAmbient()
     ThemeManager.ThemeUpdate.Event:Connect(updateAmbient)
@@ -424,6 +448,7 @@ function Window.new(options)
     local WindowObj = {
         Gui = gui,
         Main = mainFrame,
+        Ambient = ambient,
         TabContainer = tabContainer,
         PageContainer = pageContainer,
         Tabs = {},
@@ -431,7 +456,6 @@ function Window.new(options)
         IsOpen = true
     }
     
-    local isOpen = true
     function WindowObj:Toggle(state)
         if state == nil then
             state = not isOpen
@@ -439,6 +463,7 @@ function Window.new(options)
         if state == isOpen then return end
         isOpen = state
         WindowObj.IsOpen = isOpen
+        updateAmbient()
         
         if isOpen then
             gui.Enabled = true

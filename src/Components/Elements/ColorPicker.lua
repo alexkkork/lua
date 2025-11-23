@@ -60,6 +60,18 @@ function ColorPicker.new(options, section)
     local pickerCorner = Instance.new("UICorner")
     pickerCorner.CornerRadius = UDim.new(0, 4)
     pickerCorner.Parent = pickerFrame
+
+    local closeButton = Instance.new("TextButton")
+    closeButton.Name = "Close"
+    closeButton.Size = UDim2.new(0, 20, 0, 20)
+    closeButton.Position = UDim2.new(1, -25, 0, 5)
+    closeButton.BackgroundTransparency = 1
+    closeButton.BorderSizePixel = 0
+    closeButton.Text = "✕"
+    closeButton.Font = ThemeManager.Theme.FontBold
+    closeButton.TextSize = 14
+    closeButton.Parent = pickerFrame
+    Utility:ThemeBind(closeButton, "TextColor3", "SubText")
     
     -- SV Box (Saturation / Value)
     local svBox = Instance.new("TextButton")
@@ -193,10 +205,26 @@ function ColorPicker.new(options, section)
         end
     end)
     
+    local function setOpen(state)
+        isOpen = state
+        pickerFrame.Visible = state
+        frame.Size = state and UDim2.new(1, 0, 0, 185) or UDim2.new(1, 0, 0, 30)
+    end
+
     display.MouseButton1Click:Connect(function()
-        isOpen = not isOpen
-        pickerFrame.Visible = isOpen
-        frame.Size = isOpen and UDim2.new(1, 0, 0, 185) or UDim2.new(1, 0, 0, 30)
+        setOpen(not isOpen)
+    end)
+
+    closeButton.MouseButton1Click:Connect(function()
+        if isOpen then
+            setOpen(false)
+        end
+    end)
+
+    UserInputService.InputBegan:Connect(function(input)
+        if input.KeyCode == Enum.KeyCode.Escape and isOpen then
+            setOpen(false)
+        end
     end)
     
     updateColor()

@@ -106,12 +106,22 @@ export function TabDesigner() {
                         </label>
 
                         <label className="text-xs text-white/70 space-y-1">
-                          Action
+                          Action (optional)
                           <input
                             value={element.action ?? ""}
                             onChange={(event) => updateElement(element.id, { action: event.target.value })}
                             className="w-full rounded-lg border border-white/10 bg-panel/80 px-3 py-2 text-sm outline-none focus:border-accent"
-                            placeholder="Action name or script id"
+                            placeholder="Binder action name"
+                          />
+                        </label>
+
+                        <label className="md:col-span-3 text-xs text-white/70 space-y-1">
+                          Inline Script
+                          <textarea
+                            value={element.script ?? ""}
+                            onChange={(event) => updateElement(element.id, { script: event.target.value })}
+                            className="w-full rounded-lg border border-white/10 bg-panel/80 px-3 py-2 text-sm outline-none focus:border-accent min-h-[120px]"
+                            placeholder="Paste Lua code to run inside the callback..."
                           />
                         </label>
                       </div>

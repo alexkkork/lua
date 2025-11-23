@@ -20,6 +20,7 @@ const createElement = (type: ElementType): ElementSchema => {
     type,
     text: `${type} Label`,
     action: "",
+    script: "",
     options: undefined,
     min: undefined,
     max: undefined,

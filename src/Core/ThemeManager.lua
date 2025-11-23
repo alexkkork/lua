@@ -9,6 +9,7 @@ ThemeManager.Theme = {
     Outline = Color3.fromRGB(40, 40, 40),
     Hover = Color3.fromRGB(35, 35, 35),
     Shadow = Color3.fromRGB(0, 0, 0),
+    AmbientOpacity = 0,
     Font = Enum.Font.Gotham,
     FontBold = Enum.Font.GothamBold
 }
@@ -24,7 +25,8 @@ ThemeManager.Presets = {
         Hover = Color3.fromRGB(35, 35, 35),
         Outline = Color3.fromRGB(40, 40, 40),
         Text = Color3.fromRGB(255, 255, 255),
-        SubText = Color3.fromRGB(170, 170, 170)
+        SubText = Color3.fromRGB(170, 170, 170),
+        AmbientOpacity = 0
     },
     Ocean = {
         Accent = Color3.fromRGB(0, 214, 255),
@@ -33,7 +35,8 @@ ThemeManager.Presets = {
         Hover = Color3.fromRGB(20, 40, 60),
         Outline = Color3.fromRGB(0, 170, 200),
         Text = Color3.fromRGB(215, 242, 255),
-        SubText = Color3.fromRGB(140, 185, 210)
+        SubText = Color3.fromRGB(140, 185, 210),
+        AmbientOpacity = 0
     },
     Midnight = {
         Accent = Color3.fromRGB(170, 120, 255),
@@ -42,7 +45,8 @@ ThemeManager.Presets = {
         Hover = Color3.fromRGB(28, 22, 45),
         Outline = Color3.fromRGB(90, 70, 140),
         Text = Color3.fromRGB(240, 230, 255),
-        SubText = Color3.fromRGB(180, 170, 210)
+        SubText = Color3.fromRGB(180, 170, 210),
+        AmbientOpacity = 0
     },
     Forest = {
         Accent = Color3.fromRGB(65, 220, 130),
@@ -51,7 +55,8 @@ ThemeManager.Presets = {
         Hover = Color3.fromRGB(28, 46, 30),
         Outline = Color3.fromRGB(70, 120, 75),
         Text = Color3.fromRGB(230, 245, 230),
-        SubText = Color3.fromRGB(170, 205, 170)
+        SubText = Color3.fromRGB(170, 205, 170),
+        AmbientOpacity = 0
     },
     Crimson = {
         Accent = Color3.fromRGB(255, 70, 70),
@@ -60,7 +65,8 @@ ThemeManager.Presets = {
         Hover = Color3.fromRGB(60, 20, 20),
         Outline = Color3.fromRGB(150, 50, 50),
         Text = Color3.fromRGB(255, 235, 235),
-        SubText = Color3.fromRGB(210, 150, 150)
+        SubText = Color3.fromRGB(210, 150, 150),
+        AmbientOpacity = 0
     },
     Neon = {
         Accent = Color3.fromRGB(255, 0, 255),
@@ -69,7 +75,8 @@ ThemeManager.Presets = {
         Hover = Color3.fromRGB(35, 0, 45),
         Outline = Color3.fromRGB(255, 0, 200),
         Text = Color3.fromRGB(255, 240, 255),
-        SubText = Color3.fromRGB(200, 160, 210)
+        SubText = Color3.fromRGB(200, 160, 210),
+        AmbientOpacity = 0
     },
     Sunset = {
         Accent = Color3.fromRGB(255, 170, 70),
@@ -78,7 +85,8 @@ ThemeManager.Presets = {
         Hover = Color3.fromRGB(60, 24, 16),
         Outline = Color3.fromRGB(255, 120, 80),
         Text = Color3.fromRGB(255, 235, 220),
-        SubText = Color3.fromRGB(220, 180, 150)
+        SubText = Color3.fromRGB(220, 180, 150),
+        AmbientOpacity = 0
     },
     Sakura = {
         Accent = Color3.fromRGB(255, 120, 170),
@@ -87,7 +95,8 @@ ThemeManager.Presets = {
         Hover = Color3.fromRGB(40, 16, 30),
         Outline = Color3.fromRGB(255, 150, 200),
         Text = Color3.fromRGB(255, 240, 245),
-        SubText = Color3.fromRGB(220, 170, 190)
+        SubText = Color3.fromRGB(220, 170, 190),
+        AmbientOpacity = 0
     },
     Royal = {
         Accent = Color3.fromRGB(110, 160, 255),
@@ -96,7 +105,8 @@ ThemeManager.Presets = {
         Hover = Color3.fromRGB(24, 30, 45),
         Outline = Color3.fromRGB(60, 90, 150),
         Text = Color3.fromRGB(235, 240, 255),
-        SubText = Color3.fromRGB(170, 190, 230)
+        SubText = Color3.fromRGB(170, 190, 230),
+        AmbientOpacity = 0
     }
 }
 

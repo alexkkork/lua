@@ -3,6 +3,21 @@ local Utility = require(script.Parent.Parent.Core.Utility)
 local ThemeManager = require(script.Parent.Parent.Core.ThemeManager)
 local SectionModule = require(script.Parent.Section)
 
+local function resolveIcon(icon)
+    if typeof(icon) == "number" then
+        return "rbxassetid://" .. icon
+    elseif typeof(icon) == "string" then
+        if icon == "" then
+            return nil
+        end
+        if icon:match("^%d+$") then
+            return "rbxassetid://" .. icon
+        end
+        return icon
+    end
+    return nil
+end
+
 function Tab.new(name, icon, window)
     -- Tab Button (Sidebar Item)
     local tabButton = Instance.new("TextButton")
@@ -29,13 +44,14 @@ function Tab.new(name, icon, window)
 
     -- Icon (Left)
     local iconImage
-    if icon then
+    local iconAsset = resolveIcon(icon)
+    if iconAsset then
         iconImage = Instance.new("ImageLabel")
         iconImage.Name = "Icon"
         iconImage.Size = UDim2.new(0, 20, 0, 20)
         iconImage.Position = UDim2.new(0, 10, 0.5, -10)
         iconImage.BackgroundTransparency = 1
-        iconImage.Image = icon
+        iconImage.Image = iconAsset
         iconImage.ImageColor3 = ThemeManager.Theme.SubText
         iconImage.Parent = tabButton
     end

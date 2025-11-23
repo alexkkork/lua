@@ -146,6 +146,16 @@ local function buildThemeSection(section)
         end
     })
     
+    section:AddSlider({
+        Text = "Ambient Overlay",
+        Min = 0,
+        Max = 100,
+        Default = math.floor((currentTheme.AmbientOpacity or 0) * 100),
+        Callback = function(val)
+            Library.ThemeManager:SetTheme({ AmbientOpacity = val / 100 })
+        end
+    })
+    
     section:AddToggle({
         Text = "Rainbow Mode",
         Default = false,

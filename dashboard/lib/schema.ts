@@ -12,6 +12,7 @@ export interface ElementSchema {
   type: ElementType;
   text: string;
   action?: string;
+  script?: string;
   options?: string[];
   defaultValue?: string | number | boolean;
   min?: number;

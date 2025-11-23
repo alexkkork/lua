@@ -4,38 +4,52 @@ const escapeLuaString = (value: string) => value.replace(/\\/g, "\\\\").replace(
 
 const formatOptions = (items: string[] = []) => `{ ${items.map((item) => `"${escapeLuaString(item)}"`).join(", ")} }`;
 
-const resolver = (action?: string) =>
-  action && action.trim().length > 0
+const inlineScript = (script?: string) => {
+  if (!script) return null;
+  const trimmed = script.trim();
+  if (!trimmed) return null;
+  const lines = trimmed.split(/\r?\n/).map((line) => `            ${line.replace(/\s+$/, "")}`);
+  return `function(...)\n${lines.join("\n")}\n        end`;
+};
+
+const resolver = (element: ElementSchema) => {
+  const inline = inlineScript(element.script);
+  if (inline) {
+    return inline;
+  }
+  const action = element.action ?? "";
+  return action.trim().length > 0
     ? `ActionBinder:Resolve("${escapeLuaString(action)}")`
     : "function(...) --[[ TODO: implement ]] end";
+};
 
 const elementWriters: Record<ElementType, (element: ElementSchema) => string> = {
   Button: (element) =>
-    `section:AddButton({ Text = "${escapeLuaString(element.text)}", Callback = ${resolver(element.action)} })`,
+    `section:AddButton({ Text = "${escapeLuaString(element.text)}", Callback = ${resolver(element)} })`,
   Toggle: (element) =>
     `section:AddToggle({ Text = "${escapeLuaString(element.text)}", Default = ${
       element.defaultValue ?? false
-    }, Callback = ${resolver(element.action)} })`,
+    }, Callback = ${resolver(element)} })`,
   Slider: (element) =>
     `section:AddSlider({ Text = "${escapeLuaString(element.text)}", Min = ${element.min ?? 0}, Max = ${
       element.max ?? 100
-    }, Default = ${element.defaultValue ?? element.min ?? 0}, Callback = ${resolver(element.action)} })`,
+    }, Default = ${element.defaultValue ?? element.min ?? 0}, Callback = ${resolver(element)} })`,
   Dropdown: (element) =>
     `section:AddDropdown({ Text = "${escapeLuaString(element.text)}", Options = ${formatOptions(
       element.options
-    )}, Default = "${escapeLuaString(String(element.defaultValue ?? element.options?.[0] ?? ""))}", Callback = ${resolver(
-      element.action
-    )} })`,
+    )}, Default = "${escapeLuaString(
+      String(element.defaultValue ?? element.options?.[0] ?? "")
+    )}", Callback = ${resolver(element)} })`,
   ColorPicker: (element) =>
-    `section:AddColorPicker({ Text = "${escapeLuaString(element.text)}", Callback = ${resolver(element.action)} })`,
+    `section:AddColorPicker({ Text = "${escapeLuaString(element.text)}", Callback = ${resolver(element)} })`,
   TextBox: (element) =>
     `section:AddTextBox({ Text = "${escapeLuaString(element.text)}", Placeholder = "${escapeLuaString(
       element.placeholder ?? "Input..."
-    )}", Callback = ${resolver(element.action)} })`,
+    )}", Callback = ${resolver(element)} })`,
   Keybind: (element) =>
     `section:AddKeybind({ Text = "${escapeLuaString(element.text)}", Default = Enum.KeyCode.${
       element.defaultValue ?? "K"
-    }, Callback = ${resolver(element.action)} })`
+    }, Callback = ${resolver(element)} })`
 };
 
 export const generateExampleLua = (snapshot: BuilderSnapshot) => {

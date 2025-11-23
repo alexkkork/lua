@@ -1,6 +1,27 @@
 import os
 import re
 
+# Comment Stripping -----------------------------------------------------------
+def strip_comments(text):
+    lines = text.splitlines()
+    result = []
+    block = False
+    for line in lines:
+        stripped = line.lstrip()
+        if stripped.startswith("--[["):
+            if "]]" in stripped:
+                continue
+            block = True
+            continue
+        if block:
+            if "]]" in stripped:
+                block = False
+            continue
+        if stripped.startswith("--"):
+            continue
+        result.append(line)
+    return "\n".join(result)
+
 # Mapping of module names to their file paths
 files = {
     "Utility": "src/Core/Utility.lua",
@@ -86,7 +107,7 @@ return LoadModule("Library")
 """
 
 with open('Release.lua', 'w') as f:
-    f.write(release_content)
+    f.write(strip_comments(release_content))
 
 print("Built Release.lua")
 
@@ -121,8 +142,9 @@ end
 
 """
 
-# Append Example.lua content
-with open('example.lua', 'r') as f:
+# Append Example.lua content (allow override for generated previews)
+example_path = os.environ.get('EXAMPLE_PATH', 'example.lua')
+with open(example_path, 'r') as f:
     example_lines = f.readlines()
 
 # Inject Loader Logic into Example
@@ -162,6 +184,6 @@ end)
 universal_content += example_code
 
 with open('Universal.lua', 'w') as f:
-    f.write(universal_content)
+    f.write(strip_comments(universal_content))
 
 print("Built Universal.lua")

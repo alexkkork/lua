@@ -1,7 +1,3 @@
---[[
-    Premium Glassmorphism UI Library + Example (V8 Compatibility)
-    Universal Script
-]]
 
 local LibraryBundle = function()
     local Library = {}
@@ -384,7 +380,6 @@ function Notifications:Notify(options)
     contentLabel.TextWrapped = true
     contentLabel.Parent = frame
     
-    -- Progress Bar
     local progress = Instance.new("Frame")
     progress.Size = UDim2.new(1, 0, 0, 2)
     progress.Position = UDim2.new(0, 0, 1, -2)
@@ -392,7 +387,6 @@ function Notifications:Notify(options)
     progress.BorderSizePixel = 0
     progress.Parent = frame
     
-    -- Animate In
     Utility:Tween(frame, TweenInfo.new(0.5, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Size = UDim2.new(1, 0, 0, 60)})
     Utility:Tween(progress, TweenInfo.new(duration, Enum.EasingStyle.Linear, Enum.EasingDirection.In), {Size = UDim2.new(0, 0, 0, 2)})
     
@@ -421,6 +415,7 @@ ThemeManager.Theme = {
     Outline = Color3.fromRGB(40, 40, 40),
     Hover = Color3.fromRGB(35, 35, 35),
     Shadow = Color3.fromRGB(0, 0, 0),
+    AmbientOpacity = 0,
     Font = Enum.Font.Gotham,
     FontBold = Enum.Font.GothamBold
 }
@@ -436,7 +431,8 @@ ThemeManager.Presets = {
         Hover = Color3.fromRGB(35, 35, 35),
         Outline = Color3.fromRGB(40, 40, 40),
         Text = Color3.fromRGB(255, 255, 255),
-        SubText = Color3.fromRGB(170, 170, 170)
+        SubText = Color3.fromRGB(170, 170, 170),
+        AmbientOpacity = 0
     },
     Ocean = {
         Accent = Color3.fromRGB(0, 214, 255),
@@ -445,7 +441,8 @@ ThemeManager.Presets = {
         Hover = Color3.fromRGB(20, 40, 60),
         Outline = Color3.fromRGB(0, 170, 200),
         Text = Color3.fromRGB(215, 242, 255),
-        SubText = Color3.fromRGB(140, 185, 210)
+        SubText = Color3.fromRGB(140, 185, 210),
+        AmbientOpacity = 0
     },
     Midnight = {
         Accent = Color3.fromRGB(170, 120, 255),
@@ -454,7 +451,8 @@ ThemeManager.Presets = {
         Hover = Color3.fromRGB(28, 22, 45),
         Outline = Color3.fromRGB(90, 70, 140),
         Text = Color3.fromRGB(240, 230, 255),
-        SubText = Color3.fromRGB(180, 170, 210)
+        SubText = Color3.fromRGB(180, 170, 210),
+        AmbientOpacity = 0
     },
     Forest = {
         Accent = Color3.fromRGB(65, 220, 130),
@@ -463,7 +461,8 @@ ThemeManager.Presets = {
         Hover = Color3.fromRGB(28, 46, 30),
         Outline = Color3.fromRGB(70, 120, 75),
         Text = Color3.fromRGB(230, 245, 230),
-        SubText = Color3.fromRGB(170, 205, 170)
+        SubText = Color3.fromRGB(170, 205, 170),
+        AmbientOpacity = 0
     },
     Crimson = {
         Accent = Color3.fromRGB(255, 70, 70),
@@ -472,7 +471,8 @@ ThemeManager.Presets = {
         Hover = Color3.fromRGB(60, 20, 20),
         Outline = Color3.fromRGB(150, 50, 50),
         Text = Color3.fromRGB(255, 235, 235),
-        SubText = Color3.fromRGB(210, 150, 150)
+        SubText = Color3.fromRGB(210, 150, 150),
+        AmbientOpacity = 0
     },
     Neon = {
         Accent = Color3.fromRGB(255, 0, 255),
@@ -481,7 +481,8 @@ ThemeManager.Presets = {
         Hover = Color3.fromRGB(35, 0, 45),
         Outline = Color3.fromRGB(255, 0, 200),
         Text = Color3.fromRGB(255, 240, 255),
-        SubText = Color3.fromRGB(200, 160, 210)
+        SubText = Color3.fromRGB(200, 160, 210),
+        AmbientOpacity = 0
     },
     Sunset = {
         Accent = Color3.fromRGB(255, 170, 70),
@@ -490,7 +491,8 @@ ThemeManager.Presets = {
         Hover = Color3.fromRGB(60, 24, 16),
         Outline = Color3.fromRGB(255, 120, 80),
         Text = Color3.fromRGB(255, 235, 220),
-        SubText = Color3.fromRGB(220, 180, 150)
+        SubText = Color3.fromRGB(220, 180, 150),
+        AmbientOpacity = 0
     },
     Sakura = {
         Accent = Color3.fromRGB(255, 120, 170),
@@ -499,7 +501,8 @@ ThemeManager.Presets = {
         Hover = Color3.fromRGB(40, 16, 30),
         Outline = Color3.fromRGB(255, 150, 200),
         Text = Color3.fromRGB(255, 240, 245),
-        SubText = Color3.fromRGB(220, 170, 190)
+        SubText = Color3.fromRGB(220, 170, 190),
+        AmbientOpacity = 0
     },
     Royal = {
         Accent = Color3.fromRGB(110, 160, 255),
@@ -508,7 +511,8 @@ ThemeManager.Presets = {
         Hover = Color3.fromRGB(24, 30, 45),
         Outline = Color3.fromRGB(60, 90, 150),
         Text = Color3.fromRGB(235, 240, 255),
-        SubText = Color3.fromRGB(170, 190, 230)
+        SubText = Color3.fromRGB(170, 190, 230),
+        AmbientOpacity = 0
     }
 }
 
@@ -837,7 +841,6 @@ function ColorPicker.new(options, section)
     stroke.Parent = display
     Utility:ThemeBind(stroke, "Color", "Outline")
     
-    -- Picker Container
     local pickerFrame = Instance.new("Frame")
     pickerFrame.Name = "PickerContainer"
     pickerFrame.Size = UDim2.new(1, -20, 0, 150)
@@ -850,8 +853,19 @@ function ColorPicker.new(options, section)
     local pickerCorner = Instance.new("UICorner")
     pickerCorner.CornerRadius = UDim.new(0, 4)
     pickerCorner.Parent = pickerFrame
+
+    local closeButton = Instance.new("TextButton")
+    closeButton.Name = "Close"
+    closeButton.Size = UDim2.new(0, 20, 0, 20)
+    closeButton.Position = UDim2.new(1, -25, 0, 5)
+    closeButton.BackgroundTransparency = 1
+    closeButton.BorderSizePixel = 0
+    closeButton.Text = "✕"
+    closeButton.Font = ThemeManager.Theme.FontBold
+    closeButton.TextSize = 14
+    closeButton.Parent = pickerFrame
+    Utility:ThemeBind(closeButton, "TextColor3", "SubText")
     
-    -- SV Box (Saturation / Value)
     local svBox = Instance.new("TextButton")
     svBox.Name = "SVBox"
     svBox.Size = UDim2.new(1, -30, 1, -10)
@@ -896,7 +910,6 @@ function ColorPicker.new(options, section)
     svCursor.ZIndex = 3
     svCursor.Parent = svBox
     
-    -- Hue Slider
     local hueFrame = Instance.new("TextButton")
     hueFrame.Size = UDim2.new(0, 20, 1, -10)
     hueFrame.Position = UDim2.new(1, -25, 0, 5)
@@ -940,7 +953,6 @@ function ColorPicker.new(options, section)
         callback(color)
     end
     
-    -- Input Handling
     local draggingSV = false
     local draggingHue = false
     
@@ -983,10 +995,26 @@ function ColorPicker.new(options, section)
         end
     end)
     
+    local function setOpen(state)
+        isOpen = state
+        pickerFrame.Visible = state
+        frame.Size = state and UDim2.new(1, 0, 0, 185) or UDim2.new(1, 0, 0, 30)
+    end
+
     display.MouseButton1Click:Connect(function()
-        isOpen = not isOpen
-        pickerFrame.Visible = isOpen
-        frame.Size = isOpen and UDim2.new(1, 0, 0, 185) or UDim2.new(1, 0, 0, 30)
+        setOpen(not isOpen)
+    end)
+
+    closeButton.MouseButton1Click:Connect(function()
+        if isOpen then
+            setOpen(false)
+        end
+    end)
+
+    UserInputService.InputBegan:Connect(function(input)
+        if input.KeyCode == Enum.KeyCode.Escape and isOpen then
+            setOpen(false)
+        end
     end)
     
     updateColor()
@@ -1076,7 +1104,6 @@ function KeybindList:Init(gui)
     layout.SortOrder = Enum.SortOrder.LayoutOrder
     layout.Parent = container
     
-    -- Hide if empty logic
     layout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
         local height = layout.AbsoluteContentSize.Y
         if height == 0 then
@@ -1087,7 +1114,6 @@ function KeybindList:Init(gui)
         end
     end)
     
-    -- Restore Position
     local layoutData = SaveManager:LoadLayout("PremiumHub")
     if layoutData and layoutData.KeybindList then
         local pos = toUDim2(layoutData.KeybindList)
@@ -1176,7 +1202,6 @@ function Particles:Create(parent)
     local lastSpawn = 0
     local spawnRate = 0.5 -- Seconds between spawns
     
-    -- Create a single particle
     local function spawnParticle()
         local size = math.random(2, 5)
         local p = Instance.new("Frame")
@@ -1205,9 +1230,7 @@ function Particles:Create(parent)
         })
     end
     
-    -- Update Loop
     RunService.Heartbeat:Connect(function(dt)
-        -- Spawning
         lastSpawn = lastSpawn + dt
         if lastSpawn > spawnRate then
             if #particles < 30 then -- Limit count
@@ -1216,19 +1239,16 @@ function Particles:Create(parent)
             lastSpawn = 0
         end
         
-        -- Movement
         for i = #particles, 1, -1 do
             local particle = particles[i]
             
             particle.Y = particle.Y - (particle.Speed * dt / parent.AbsoluteSize.Y)
             
-            -- Simple Sway
             local time = tick()
             local xOffset = math.sin(time * 2 + particle.Speed) * (particle.Sway / parent.AbsoluteSize.X)
             
             particle.Instance.Position = UDim2.new(particle.X + xOffset, 0, particle.Y, 0)
             
-            -- Dynamic Color Update (in case of Rainbow Mode)
             particle.Instance.BackgroundColor3 = ThemeManager.Theme.Accent
             
             if particle.Y < -0.1 then
@@ -1296,7 +1316,6 @@ function Watermark:Init(gui)
     label.TextSize = 14
     label.Parent = watermarkFrame
     
-    -- Add gradient to stroke
     local gradient = Instance.new("UIGradient")
     gradient.Color = ColorSequence.new({
         ColorSequenceKeypoint.new(0, ThemeManager.Theme.Accent),
@@ -1307,14 +1326,12 @@ function Watermark:Init(gui)
     
     Utility:AddShadow(watermarkFrame, 20)
     
-    -- Draggable
     local dragInfo = Instance.new("Frame")
     dragInfo.Size = UDim2.new(1,0,1,0)
     dragInfo.BackgroundTransparency = 1
     dragInfo.Parent = watermarkFrame
     Utility:EnableDragging(watermarkFrame, dragInfo)
     
-    -- Restore Position
     local layout = SaveManager:LoadLayout("PremiumHub")
     if layout and layout.Watermark then
         local pos = toUDim2(layout.Watermark)
@@ -1323,7 +1340,6 @@ function Watermark:Init(gui)
         end
     end
     
-    -- Update Stats
     RunService.Heartbeat:Connect(function()
         local fps = math.floor(1 / RunService.Heartbeat:Wait())
         local ping = 0
@@ -1422,7 +1438,6 @@ function Dropdown.new(options, section)
     arrow.Parent = mainButton
     Utility:ThemeBind(arrow, "ImageColor3", "SubText")
     
-    -- List Container
     local listFrame = Instance.new("Frame")
     listFrame.Name = "List"
     listFrame.Size = UDim2.new(1, -20, 0, 0)
@@ -1444,7 +1459,6 @@ function Dropdown.new(options, section)
     listLayout.Parent = listFrame
     
     local function updateList()
-        -- Clear existing
         for _, child in pairs(listFrame:GetChildren()) do
             if child:IsA("TextButton") then child:Destroy() end
         end
@@ -1467,8 +1481,6 @@ function Dropdown.new(options, section)
                 btn.TextColor3 = ThemeManager.Theme.SubText
             end
             
-            -- Dynamic list item coloring is hard with ThemeBind because they depend on state
-            -- But we can try listening to ThemeUpdate here locally
             ThemeManager.ThemeUpdate.Event:Connect(function()
                 if item == current then
                     btn.TextColor3 = ThemeManager.Theme.Accent
@@ -1481,7 +1493,6 @@ function Dropdown.new(options, section)
                 current = item
                 selectedLabel.Text = tostring(current)
                 isOpen = false
-                -- Close animation logic would be here
                 listFrame.Visible = false
                 frame.Size = UDim2.new(1, 0, 0, 45)
                 Utility:Tween(arrow, TweenInfo.new(0.2), {Rotation = 0})
@@ -1490,7 +1501,6 @@ function Dropdown.new(options, section)
             end)
         end
         
-        -- Calculate size
         local listHeight = math.min(count * 27, 150) -- Cap height
         return listHeight
     end
@@ -1603,7 +1613,6 @@ local UserInputService = game:GetService("UserInputService")
 local RunService = game:GetService("RunService")
 local ThemeManager = LoadModule("ThemeManager")
 
---// Tweening Wrapper
 function Utility:Tween(instance, tweenInfo, goals)
     local speed = ThemeManager.AnimationSpeed or 0.4
     if typeof(tweenInfo) ~= "TweenInfo" then
@@ -1614,24 +1623,18 @@ function Utility:Tween(instance, tweenInfo, goals)
     return tween
 end
 
---// V8: Theme Binding Helper
 function Utility:ThemeBind(instance, property, colorName)
-    -- Initial Set
     instance[property] = ThemeManager:GetColor(colorName)
     
-    -- Listen for changes
     ThemeManager.ThemeUpdate.Event:Connect(function()
-        -- For smooth transition on theme change
         Utility:Tween(instance, TweenInfo.new(0.5), { [property] = ThemeManager:GetColor(colorName) })
     end)
 end
 
---// Safe Connection
 function Utility:Connect(signal, callback)
     return signal:Connect(callback)
 end
 
---// Ripple Effect
 function Utility:CreateRipple(instance)
     spawn(function()
         local ripple = Instance.new("Frame")
@@ -1662,7 +1665,6 @@ function Utility:CreateRipple(instance)
     end)
 end
 
---// Dragging Logic
 function Utility:EnableDragging(frame, dragBar)
     local dragging, dragInput, dragStart, startPos
     
@@ -1704,7 +1706,6 @@ function Utility:EnableDragging(frame, dragBar)
     end)
 end
 
---// New V2 Helpers
 function Utility:AddShadow(frame, size)
     local shadow = Instance.new("ImageLabel")
     shadow.Name = "Shadow"
@@ -1735,13 +1736,10 @@ local RunService = game:GetService("RunService")
 local Lighting = game:GetService("Lighting")
 local Workspace = game:GetService("Workspace")
 
--- Constants
 local CAMERA_FOV = 70
 local PART_SIZE = 0.01
 
 function Acrylic:Enable()
-    -- Check if already enabled or if Graphic Quality is too low
-    -- For this implementation, we'll assume high enough quality or fallback
 end
 
 function Acrylic:CreateAcrylic()
@@ -1751,7 +1749,6 @@ function Acrylic:CreateAcrylic()
         if not frame then return end
         transparency = transparency or 0.98
         
-        -- Create the core acrylic container
         local acrylicFrame = Instance.new("ImageLabel")
         acrylicFrame.Name = "AcrylicFrame"
         acrylicFrame.BackgroundTransparency = 1
@@ -1760,19 +1757,11 @@ function Acrylic:CreateAcrylic()
         acrylicFrame.ImageTransparency = 0.5
         acrylicFrame.Parent = frame
         
-        -- NOTE: A true Glassmorphism effect in Roblox requires a complex ViewportFrame setup 
-        -- that mirrors the workspace. For reliability and performance in a UI Library,
-        -- we will use a high-quality semi-transparent backdrop with a global blur 
-        -- trigger or simply a really nice dark frosted look.
         
-        -- If we want "Real" blur behind just this frame, it's very expensive. 
-        -- Instead, we'll simulate it with a dark overlay and rely on the global 
-        -- lighting blur if the user enables it.
         
         acrylicFrame.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
         acrylicFrame.BackgroundTransparency = 0.2
         
-        -- Add a subtle noise overlay for texture
         local noise = Instance.new("ImageLabel")
         noise.Name = "Noise"
         noise.BackgroundTransparency = 1
@@ -2138,7 +2127,6 @@ function Keybind.new(options, section)
     bindButton.Parent = frame
     Utility:ThemeBind(bindButton, "BackgroundColor3", "Background")
     
-    -- Bind specific state based coloring manually or via specialized logic
     ThemeManager.ThemeUpdate.Event:Connect(function()
         if binding then
             bindButton.TextColor3 = ThemeManager.Theme.Accent
@@ -2146,7 +2134,6 @@ function Keybind.new(options, section)
             bindButton.TextColor3 = ThemeManager.Theme.SubText
         end
     end)
-    -- Initial
     bindButton.TextColor3 = ThemeManager.Theme.SubText
     
     local corner = Instance.new("UICorner")
@@ -2158,7 +2145,6 @@ function Keybind.new(options, section)
     stroke.Parent = bindButton
     Utility:ThemeBind(stroke, "Color", "Outline")
     
-    -- KeybindList Integration
     local listEntry = KeybindList:Add(text, "[None]")
     
     local function setKey(newKey)
@@ -2180,7 +2166,6 @@ function Keybind.new(options, section)
             
             if input.UserInputType == Enum.UserInputType.Keyboard then
                 if input.KeyCode == Enum.KeyCode.Escape then
-                    -- Cancel
                     bindButton.Text = key.Name
                     bindButton.TextColor3 = ThemeManager.Theme.SubText
                     binding = false
@@ -2275,7 +2260,6 @@ function Loader:Start(onComplete)
     barFillCorner.CornerRadius = UDim.new(1, 0)
     barFillCorner.Parent = barFill
     
-    -- Animate In
     Utility:Tween(main, TweenInfo.new(0.5), {BackgroundTransparency = 0})
     Utility:Tween(logo, TweenInfo.new(0.5), {ImageTransparency = 0})
     Utility:Tween(status, TweenInfo.new(0.5), {TextTransparency = 0})
@@ -2303,7 +2287,6 @@ function Loader:Start(onComplete)
         updateProgress("Finalizing...", 1)
         wait(0.4)
         
-        -- Fade Out
         Utility:Tween(main, TweenInfo.new(0.5), {Size = UDim2.new(0, 350, 0, 180), BackgroundTransparency = 1})
         for _, c in pairs(main:GetDescendants()) do
             if c:IsA("ImageLabel") then Utility:Tween(c, TweenInfo.new(0.5), {ImageTransparency = 1}) end
@@ -2352,6 +2335,18 @@ local function Darken(color, amount)
     return color:Lerp(Color3.new(0, 0, 0), amount)
 end
 
+local function getAmbientLevel()
+    local opacity = ThemeManager.Theme.AmbientOpacity
+    if typeof(opacity) ~= "number" then
+        opacity = 0.25
+    end
+    return math.clamp(opacity, 0, 1)
+end
+
+local function getAmbientTransparency()
+    return 1 - getAmbientLevel()
+end
+
 function Window.new(options)
     options = options or {}
     local title = options.Title or "Premium Hub"
@@ -2362,6 +2357,7 @@ function Window.new(options)
     end
     
     SaveManager:Init(options.Folder or title)
+    local isOpen = true
     
     local gui = Instance.new("ScreenGui")
     gui.Name = title
@@ -2374,7 +2370,7 @@ function Window.new(options)
     ambient.Name = "Ambient"
     ambient.Size = UDim2.fromScale(1, 1)
     ambient.BackgroundColor3 = ThemeManager.Theme.Background
-    ambient.BackgroundTransparency = 0.35
+    ambient.BackgroundTransparency = getAmbientTransparency()
     ambient.BorderSizePixel = 0
     ambient.Active = false
     ambient.ZIndex = 0
@@ -2407,11 +2403,22 @@ function Window.new(options)
     BindTheme(glowOrb, "ImageColor3", "Accent")
     
     local function updateAmbient()
+        local level = getAmbientLevel()
+        local shouldShow = isOpen and level > 0
+        ambient.Visible = shouldShow
+        if not shouldShow then
+            return
+        end
         ambientGradient.Color = ColorSequence.new({
             ColorSequenceKeypoint.new(0, Darken(ThemeManager.Theme.Background, 0.25)),
             ColorSequenceKeypoint.new(1, Lighten(ThemeManager.Theme.Background, 0.15))
         })
         vignette.ImageColor3 = Darken(ThemeManager.Theme.Background, 0.4)
+        ambient.BackgroundTransparency = 1 - level
+        if glowOrb then
+            glowOrb.Visible = level > 0
+            glowOrb.ImageTransparency = math.clamp(1 - (level * 0.85), 0, 1)
+        end
     end
     updateAmbient()
     ThemeManager.ThemeUpdate.Event:Connect(updateAmbient)
@@ -2473,14 +2480,12 @@ function Window.new(options)
     stroke.Parent = mainFrame
     BindTheme(stroke, "Color", "Outline")
     
-    -- Title Bar
     local topBar = Instance.new("Frame")
     topBar.Name = "TopBar"
     topBar.Size = UDim2.new(1, 0, 0, 40)
     topBar.BackgroundTransparency = 1
     topBar.Parent = mainFrame
     
-    -- Close Button
     local closeButton = Instance.new("TextButton")
     closeButton.Name = "Close"
     closeButton.Size = UDim2.new(0, 40, 0, 40)
@@ -2499,7 +2504,6 @@ function Window.new(options)
     closeIcon.Parent = closeButton
     BindTheme(closeIcon, "ImageColor3", "SubText")
     
-    -- Open Button (Mini)
     local openButton = Instance.new("TextButton")
     openButton.Name = "OpenButton"
     openButton.Size = UDim2.new(0, 50, 0, 50)
@@ -2752,6 +2756,7 @@ function Window.new(options)
     local WindowObj = {
         Gui = gui,
         Main = mainFrame,
+        Ambient = ambient,
         TabContainer = tabContainer,
         PageContainer = pageContainer,
         Tabs = {},
@@ -2759,7 +2764,6 @@ function Window.new(options)
         IsOpen = true
     }
     
-    local isOpen = true
     function WindowObj:Toggle(state)
         if state == nil then
             state = not isOpen
@@ -2767,6 +2771,7 @@ function Window.new(options)
         if state == isOpen then return end
         isOpen = state
         WindowObj.IsOpen = isOpen
+        updateAmbient()
         
         if isOpen then
             gui.Enabled = true
@@ -2866,7 +2871,6 @@ function Button.new(options, section)
     label.Parent = buttonFrame
     Utility:ThemeBind(label, "TextColor3", "Text")
     
-    -- Animations
     buttonFrame.MouseEnter:Connect(function()
         Utility:Tween(buttonFrame, TweenInfo.new(0.2), {BackgroundColor3 = ThemeManager.Theme.Hover})
         Utility:Tween(stroke, TweenInfo.new(0.2), {Color = ThemeManager.Theme.Accent})
@@ -2933,7 +2937,6 @@ function Toggle.new(options, section)
     switch.BackgroundColor3 = state and ThemeManager.Theme.Accent or ThemeManager.Theme.Outline
     switch.Parent = toggleFrame
     
-    -- V8: ThemeBind manually because it switches between Accent/Outline
     ThemeManager.ThemeUpdate.Event:Connect(function()
         local target = state and ThemeManager.Theme.Accent or ThemeManager.Theme.Outline
         switch.BackgroundColor3 = target
@@ -2949,7 +2952,6 @@ function Toggle.new(options, section)
     stroke.Parent = switch
     
     ThemeManager.ThemeUpdate.Event:Connect(function()
-        -- Stroke matches BG when active, or Outline when inactive
         stroke.Color = state and ThemeManager.Theme.Accent or ThemeManager.Theme.Outline
     end)
     
@@ -3077,7 +3079,6 @@ function Slider.new(options, section)
     })
     fillGradient.Parent = fill
     
-    -- Glow on the handle
     local knob = Instance.new("Frame")
     knob.Size = UDim2.new(0, 14, 0, 14)
     knob.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -3153,45 +3154,63 @@ modules["Search"] = {
     fn = function()
         local Search = {}
 
-function Search:Init(input, window)
-    input:GetPropertyChangedSignal("Text"):Connect(function()
-        local query = input.Text:lower()
-        
-        for _, tab in pairs(window.Tabs) do
-            for _, child in pairs(tab.Page:GetDescendants()) do
-                if child:IsA("TextLabel") and child.Name == "Title" and child.Parent.Name:find("Section") == nil then
-                    -- It's an element label
-                    local elementFrame = child.Parent
-                    if elementFrame:IsA("Frame") or elementFrame:IsA("TextButton") then
-                        if child.Text:lower():find(query) then
-                            elementFrame.Visible = true
-                        else
-                            elementFrame.Visible = false
-                        end
-                    end
-                end
-            end
-            
-            -- V7 Smart Search: Hide sections if all elements are hidden
-            for _, sectionFrame in pairs(tab.Page:GetChildren()) do
-                if sectionFrame.Name:find("Section") and sectionFrame:IsA("Frame") then
-                    local container = sectionFrame:FindFirstChild("Container")
-                    if container then
-                        local hasVisible = false
-                        for _, elem in pairs(container:GetChildren()) do
-                            if elem:IsA("Frame") or elem:IsA("TextButton") then
-                                if elem.Visible then
-                                    hasVisible = true
-                                    break
-                                end
-                            end
-                        end
-                        sectionFrame.Visible = hasVisible
-                    end
+local function elementMatches(element, query)
+    if query == "" then
+        return true
+    end
+    local lowered = query:lower()
+    for _, desc in ipairs(element:GetDescendants()) do
+        if desc:IsA("TextLabel") or desc:IsA("TextButton") or desc:IsA("TextBox") then
+            local text = desc.Text
+            if typeof(text) == "string" and text ~= "" then
+                if string.find(text:lower(), lowered, 1, true) then
+                    return true
                 end
             end
         end
-    end)
+    end
+    return false
+end
+
+local function filter(window, query)
+    if not window or not window.Tabs then
+        return
+    end
+    query = (query or ""):lower()
+    for _, tab in pairs(window.Tabs) do
+        local tabHasResults = false
+        local page = tab.Page
+        for _, sectionFrame in pairs(page:GetChildren()) do
+            if sectionFrame:IsA("Frame") and sectionFrame.Name:find("Section") then
+                local container = sectionFrame:FindFirstChild("Container")
+                local sectionHasResults = false
+                if container then
+                    for _, elem in pairs(container:GetChildren()) do
+                        if elem:IsA("GuiObject") then
+                            local isVisible = elementMatches(elem, query)
+                            elem.Visible = isVisible
+                            if isVisible then
+                                sectionHasResults = true
+                            end
+                        end
+                    end
+                end
+                sectionFrame.Visible = sectionHasResults or query == ""
+                if sectionFrame.Visible then
+                    tabHasResults = true
+                end
+            end
+        end
+
+    end
+end
+
+function Search:Init(input, window)
+    local function refresh()
+        filter(window, input.Text or "")
+    end
+    input:GetPropertyChangedSignal("Text"):Connect(refresh)
+    refresh()
 end
 
 
@@ -3206,8 +3225,22 @@ local Utility = LoadModule("Utility")
 local ThemeManager = LoadModule("ThemeManager")
 local SectionModule = LoadModule("Section")
 
+local function resolveIcon(icon)
+    if typeof(icon) == "number" then
+        return "rbxassetid://" .. icon
+    elseif typeof(icon) == "string" then
+        if icon == "" then
+            return nil
+        end
+        if icon:match("^%d+$") then
+            return "rbxassetid://" .. icon
+        end
+        return icon
+    end
+    return nil
+end
+
 function Tab.new(name, icon, window)
-    -- Tab Button (Sidebar Item)
     local tabButton = Instance.new("TextButton")
     tabButton.Name = name .. "Button"
     tabButton.Size = UDim2.new(1, 0, 0, 40)
@@ -3230,15 +3263,15 @@ function Tab.new(name, icon, window)
     tabGradient.Rotation = 0
     tabGradient.Parent = tabButton
 
-    -- Icon (Left)
     local iconImage
-    if icon then
+    local iconAsset = resolveIcon(icon)
+    if iconAsset then
         iconImage = Instance.new("ImageLabel")
         iconImage.Name = "Icon"
         iconImage.Size = UDim2.new(0, 20, 0, 20)
         iconImage.Position = UDim2.new(0, 10, 0.5, -10)
         iconImage.BackgroundTransparency = 1
-        iconImage.Image = icon
+        iconImage.Image = iconAsset
         iconImage.ImageColor3 = ThemeManager.Theme.SubText
         iconImage.Parent = tabButton
     end
@@ -3256,7 +3289,6 @@ function Tab.new(name, icon, window)
     tabLabel.TextXAlignment = Enum.TextXAlignment.Left
     tabLabel.Parent = tabButton
     
-    -- Active Indicator (Left vertical pill)
     local indicator = Instance.new("Frame")
     indicator.Size = UDim2.new(0, 3, 0.6, 0)
     indicator.Position = UDim2.new(0, 0, 0.2, 0)
@@ -3269,7 +3301,6 @@ function Tab.new(name, icon, window)
     indCorner.CornerRadius = UDim.new(0, 2)
     indCorner.Parent = indicator
     
-    -- Page Content
     local page = Instance.new("ScrollingFrame")
     page.Name = name .. "Page"
     page.Size = UDim2.new(1, 0, 1, 0)
@@ -3278,7 +3309,6 @@ function Tab.new(name, icon, window)
     page.ScrollBarImageColor3 = ThemeManager.Theme.Accent
     page.ZIndex = 2
     page.Visible = false 
-    -- page.CanvasTransparency = 0 -- REMOVED: Causing crash on some executors
     page.Parent = window.PageContainer
     
     local pageLayout = Instance.new("UIListLayout")
@@ -3331,19 +3361,15 @@ function Tab.new(name, icon, window)
     end
     
     function TabObj:Activate()
-        -- Deactivate others
         for _, t in pairs(window.Tabs) do
             t:Deactivate()
         end
         
         TabObj.Active = true
         
-        -- Visual Active State
         applyState(false)
         
-        -- Show Page
         page.Visible = true
-        -- Optional: Add Layout/FadeIn manually if needed, but avoid CanvasTransparency for safety
     end
     
     function TabObj:Deactivate()
@@ -3416,7 +3442,6 @@ end
     return LoadModule("Library")
 end
 
--- --- EXAMPLE USAGE ---
 
 
 local Library = LibraryBundle()
@@ -3438,7 +3463,6 @@ Loader:Start(function(report)
     local configFolder = (Window.Options and (Window.Options.Folder or Window.Options.Title)) or "PremiumHub"
     local configKey = configFolder .. "_Config"
     
-    --// Layout helpers -----------------------------------------------------------
     local function wrapAction(handler)
         return ActionBinder:Resolve(handler)
     end
@@ -3476,7 +3500,6 @@ Loader:Start(function(report)
         return copy
     end
     
-    --// Main Tab -----------------------------------------------------------------
     local function addScriptedButton(section, props)
         section:AddButton({
             Text = props.Text,
@@ -3534,7 +3557,6 @@ Loader:Start(function(report)
         })
     end
     
-    --// Theme + Config -----------------------------------------------------------
     local function buildThemeSection(section)
         local currentTheme = Library.ThemeManager.Theme
         
@@ -3571,6 +3593,16 @@ Loader:Start(function(report)
             Default = 4,
             Callback = function(val)
                 Library.ThemeManager.AnimationSpeed = val / 10
+            end
+        })
+        
+        section:AddSlider({
+            Text = "Ambient Overlay",
+            Min = 0,
+            Max = 100,
+            Default = math.floor((currentTheme.AmbientOpacity or 0) * 100),
+            Callback = function(val)
+                Library.ThemeManager:SetTheme({ AmbientOpacity = val / 100 })
             end
         })
         
@@ -3641,7 +3673,6 @@ Loader:Start(function(report)
         })
     end
     
-    --// Compatibility ------------------------------------------------------------
     local function buildCompatibilitySection(section)
         local card = Instance.new("Frame")
         card.Name = "CompatibilityCard"
@@ -3714,12 +3745,10 @@ Loader:Start(function(report)
             end
         })
         
-        -- Initial render
         local report = Library.Compatibility:Check()
         renderCompatibility(report)
     end
     
-    --// Settings Tab -------------------------------------------------------------
     local function buildSettingsTab(window)
         local tab = window:AddTab("Settings", "rbxassetid://6031280882")
         local config = tab:AddSection("Configuration")
@@ -3774,14 +3803,12 @@ Loader:Start(function(report)
         }
     }
     
-    --// Entry point --------------------------------------------------------------
     buildMainTab(Window)
     buildSettingsTab(Window)
     for _, schema in ipairs(MetadataTabs) do
         Window:AddTabFromSchema(schema)
     end
     
-    -- Demo actions ---------------------------------------------------------------
     registerAction("KillAura", function()
         Library.Notifications:Notify({Title = "Success", Content = "Enabled Kill Aura", Duration = 2})
     end)
@@ -3841,7 +3868,6 @@ Loader:Start(function(report)
 
     Library.Notifications:Init(Window.Gui)
     
-    -- Show Compatibility Report
     if report and not report.UNC then
         Library.Notifications:Notify({Title = "Warning", Content = "Your executor does not support UNC standard.", Duration = 10})
     end
